@@ -1,0 +1,53 @@
+/* SOBRE — nossa curadoria / intro — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.intro-copy p {
+  max-width: 31rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.9;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: clamp(2.4rem, 5vw, 3.5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.fact strong {
+  display: block;
+  color: var(--forest);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2rem, 3.3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.fact span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.98px) {
+  .fact-grid {
+      gap: 0.6rem;
+  
+  }
+
+  .fact span {
+      letter-spacing: 0.08em;
+      font-size: 0.52rem;
+  
+  }
+
+}

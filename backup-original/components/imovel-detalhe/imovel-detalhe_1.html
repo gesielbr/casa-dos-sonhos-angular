@@ -1,0 +1,92 @@
+<!-- components/imovel-detalhe/imovel-detalhe.html — fragmento, sem documento completo (sem html/head/body). -->
+<!-- Nas páginas em /imoveis/ este mesmo markup está INLINE no HTML da página (para SEO — o Google lê o conteúdo sem depender de JS). Este arquivo é a fonte de referência: ao alterar o detalhe, altere aqui E em cada página de /imoveis/. -->
+<!-- Fragmento do detalhe do imóvel — exemplo com a Casa Horizonte. Nas páginas em /imoveis/ este mesmo markup está inline (para SEO). -->
+<div class="property-view">
+  <div class="container">
+    <div class="detail-topbar">
+      <a href="../index.html#selecionados" class="back-link">← Voltar aos imóveis</a>
+      <span class="detail-code" id="detailCode">CDS-0248</span>
+      <button class="share-btn" id="shareButton" type="button" aria-label="Compartilhar este imóvel">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 7.2 10.5 4M5.5 8.8l5 3.2M4.5 12.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11-9a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-11 4.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span id="shareLabel">Compartilhar</span>
+      </button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row g-2 g-lg-3">
+      <div class="col-12 col-lg-9">
+        <div class="gallery-main" id="galleryMain" tabindex="0" role="group" aria-label="Galeria de fotos do imóvel">
+          <img id="galleryImage" src="../../img/8134748/1600x1000.jpeg" alt="Fachada contemporânea da Casa Horizonte com piscina e jardim" width="1600" height="1000" />
+          <div class="gallery-top">
+            <span class="gallery-counter" id="galleryCounter">01 / 04</span>
+            <span class="gallery-badge" id="galleryBadge">Exclusividade</span>
+          </div>
+          <div class="gallery-bottom">
+            <span class="gallery-caption" id="galleryCaption">Fachada e jardim</span>
+            <div class="gallery-controls">
+              <button type="button" id="galleryPrev" aria-label="Foto anterior">←</button>
+              <button type="button" id="galleryNext" aria-label="Próxima foto">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-thumbs-mobile d-lg-none" id="galleryThumbsMobile" role="group" aria-label="Miniaturas da galeria"></div>
+      </div>
+      <div class="col-lg-3 d-none d-lg-block gallery-thumbs-column">
+        <div class="gallery-thumbs-desktop" id="galleryThumbsDesktop" role="group" aria-label="Miniaturas da galeria"></div>
+      </div>
+    </div>
+  </div>
+  <div class="container detail-section">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        <p class="eyebrow" id="detailEyebrow">Seleção Casa dos Sonhos · CDS-0248</p>
+        <h1 class="detail-heading" id="detailHeading" tabindex="-1"><span id="detailTitleName" style="color: var(--forest)">Casa Horizonte</span><span class="detail-period" style="color: var(--gold)">.</span></h1>
+        <p class="detail-location" id="detailLocation">Jardim Europa · São Paulo, SP</p>
+        <ul class="detail-stats" id="detailStats">
+            <li>4 suítes</li>
+            <li>620 m² construídos</li>
+            <li>5 vagas</li>
+        </ul>
+        <div class="detail-copy">
+          <h2 id="detailHeadline">Uma casa feita para <em>viver por inteiro.</em></h2>
+          <div id="detailParagraphs">
+            <p>Entre a arquitetura contemporânea e a tranquilidade de um jardim generoso, a Casa Horizonte oferece uma experiência rara no coração de São Paulo. Ambientes amplos, luz natural em todos os espaços e uma integração que convida a viver cada momento com calma.</p>
+            <p>O projeto combina materiais naturais, linhas atemporais e privacidade absoluta — uma casa que impressiona sem precisar dizer uma palavra.</p>
+          </div>
+          <div class="features">
+            <h3>O que torna esta casa especial</h3>
+            <ul class="feature-list" id="detailFeatures">
+              <li>Piscina com borda infinita</li>
+              <li>Jardim paisagístico</li>
+              <li>Cozinha gourmet</li>
+              <li>Suíte master com closet</li>
+              <li>Automação residencial</li>
+              <li>Adega climatizada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="col-lg-4 offset-lg-1 detail-sidebar">
+        <div class="sticky-sidebar">
+          <div class="price-card">
+            <p class="eyebrow">Valor de venda</p>
+            <strong class="price-value" id="detailPrice">R$ 12.800.000</strong>
+            <p class="price-note" id="detailPriceNote">Condomínio e IPTU sob consulta</p>
+            <a class="btn btn-forest" href="#interesse" data-preset="conhecer">Agendar uma visita <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="price-secondary" href="#interesse" data-preset="conhecer">Falar com o especialista <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="agent-card">
+            <div class="avatar" id="agentInitials" aria-hidden="true">MC</div>
+            <div class="agent-info">
+              <span>SEU ESPECIALISTA</span>
+              <strong id="agentName">Marina Costa</strong>
+              <small id="agentRole">Consultora imobiliária</small>
+            </div>
+            <a class="agent-link" href="#interesse" id="agentLink" aria-label="Falar com Marina Costa sobre Casa Horizonte">↗</a>
+          </div>
+          <p class="detail-note">Uma visita pode mudar tudo.<br /><strong>Agende um horário exclusivo.</strong></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

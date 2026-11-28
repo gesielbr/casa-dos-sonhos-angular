@@ -1,0 +1,104 @@
+<!-- components/hero/hero.html — fragmento, sem documento completo (sem html/head/body). Carregado pelo js/loader.js em index.html e nas páginas de imóvel. -->
+<!-- Hero / início, com slider de 3 imóveis. Nomes/locais atualizados pelo hero.js a partir de js/properties-data.js. -->
+<!-- Imagens: caminho ../../img/... (relativo a este arquivo). O loader reescreve para ./img/... ou ../img/... conforme a página que o carrega. -->
+<section class="hero" id="inicio" aria-label="Imóveis em destaque">
+  <div class="hero-media" aria-hidden="true">
+    <img
+      class="hero-img is-active"
+      src="../../img/8134849/1920x1200.jpeg"
+      alt=""
+      width="1920"
+      height="1200"
+      fetchpriority="high"
+    />
+    <img
+      class="hero-img"
+      src="../../img/28652349/1920x1200.jpeg"
+      alt=""
+      width="1920"
+      height="1200"
+      loading="lazy"
+    />
+    <img
+      class="hero-img"
+      src="../../img/40808027/1920x1200.jpeg"
+      alt=""
+      width="1920"
+      height="1200"
+      loading="lazy"
+    />
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-main">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-xl-11">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light">
+              Imóveis extraordinários, escolhidos a dedo
+            </p>
+            <h1 class="display-hero">
+              O lugar certo<br />muda <em>tudo.</em>
+            </h1>
+            <p class="lead-copy">
+              Uma curadoria de casas singulares para quem sabe que luxo
+              é, antes de tudo, encontrar o seu lugar no mundo.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-brand" href="#selecionados"
+                >Encontrar meu próximo endereço
+                <span class="btn-arrow" aria-hidden="true">→</span></a
+              >
+              <a class="btn btn-outline-bone" href="#contato"
+                >Falar com um especialista</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-foot">
+      <div class="hero-progress" aria-live="polite">
+        <strong id="heroCurrent">01</strong>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <span>03</span>
+        <div class="hero-slot">
+          <strong id="heroName">Casa Horizonte</strong>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="hero-place" id="heroPlace"
+            >Jardim Europa · São Paulo</span
+          >
+        </div>
+      </div>
+      <div class="hero-controls">
+        <a
+          href="#selecionados"
+          class="hero-scroll d-none d-lg-inline-flex"
+          >Explorar a curadoria <span aria-hidden="true">↓</span></a
+        >
+        <button
+          class="hero-btn"
+          id="heroPrev"
+          type="button"
+          aria-label="Mostrar imóvel anterior"
+          aria-controls="heroName"
+        >
+          ←
+        </button>
+        <button
+          class="hero-btn"
+          id="heroNext"
+          type="button"
+          aria-label="Mostrar próximo imóvel"
+          aria-controls="heroName"
+        >
+          →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+/* NAVBAR — menu mobile (offcanvas) — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.offcanvas {
+  --bs-offcanvas-width: min(430px, 100vw);
+  background: var(--paper);
+  color: var(--forest);
+}
+
+.offcanvas-header {
+  padding: 1.25rem clamp(1.25rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.offcanvas .brand-mark {
+  color: var(--gold-ink);
+}
+
+.offcanvas-body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 2rem;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--forest);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.mobile-nav a span {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.mobile-nav a:hover {
+  color: var(--gold-ink);
+}
+
+.offcanvas-contact {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.offcanvas-contact a {
+  color: var(--forest);
+  font-weight: 600;
+}

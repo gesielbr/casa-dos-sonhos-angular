@@ -1,0 +1,70 @@
+/* PROPRIETÁRIOS — faixa para proprietários — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.owner-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background: var(--forest);
+  color: #fff;
+}
+
+.owner-band::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -8%;
+  width: min(44rem, 65vw);
+  height: min(44rem, 65vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(182, 138, 85, 0.2) 0%,
+    rgba(182, 138, 85, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.owner-band::after {
+  content: "c.";
+  position: absolute;
+  right: 4vw;
+  bottom: -3.5rem;
+  color: rgba(255, 255, 255, 0.035);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 18rem;
+  font-style: italic;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.owner-band .lead-copy {
+  max-width: 24rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.owner-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.4rem;
+  margin-top: 1.5rem;
+  font-size: 0.68rem;
+}
+
+.owner-contacts a {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.owner-contacts a:hover {
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .owner-band .btn {
+      width: 100%;
+      justify-content: space-between;
+  
+  }
+
+}

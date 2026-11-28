@@ -1,0 +1,44 @@
+/* INTERESSE — seção de convite / formulário da página do imóvel — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.detail-lead {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: var(--forest);
+  color: #fff;
+}
+
+.detail-lead .lead-copy {
+  max-width: 23rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.detail-lead .eyebrow {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.detail-lead .eyebrow::before {
+  background: var(--gold-soft);
+}
+
+.detail-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1.5rem;
+}
+
+.detail-contact span {
+  color: var(--gold-soft);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.detail-contact strong {
+  color: #fff;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}

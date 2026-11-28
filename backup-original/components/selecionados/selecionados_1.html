@@ -1,0 +1,128 @@
+<!-- components/selecionados/selecionados.html — fragmento, sem documento completo (sem html/head/body). Carregado pelo js/loader.js em index.html e nas páginas de imóvel. -->
+<!-- Grade de imóveis. Cada card é um <a> real para imoveis/<slug>.html (SEO) — não é mais #imovel/... nem SPA. -->
+<!-- Imagens: caminho ../../img/... (relativo a este arquivo). O loader reescreve para ./img/... ou ../img/... conforme a página que o carrega. -->
+<section class="section bg-sand" id="selecionados">
+  <div class="container">
+    <div class="row align-items-end g-3 g-lg-4 mb-4 mb-lg-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">Uma seleção para chamar de sua</p>
+        <h2 class="section-title">
+          Endereços com<br /><em>algo a mais.</em>
+        </h2>
+      </div>
+      <div class="col-lg-5">
+        <div class="heading-aside">
+          <p>Casas que encantam antes mesmo de abrir a porta.</p>
+          <a class="text-link" href="#contato" data-preset="comprar"
+            >Receba a curadoria completa
+            <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="row property-grid g-4 g-lg-5">
+      <div class="col-md-6 col-lg-4 reveal">
+        <article class="property-card">
+          <a
+            class="card-link"
+            href="imoveis/casa-horizonte.html"
+            aria-label="Conhecer a Casa Horizonte, no Jardim Europa"
+          >
+            <div class="card-media">
+              <img
+                src="../../img/8134748/1000x780.jpeg"
+                alt="Casa contemporânea com piscina e jardim da Casa Horizonte"
+                width="1000"
+                height="780"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="card-tag">Exclusividade</span>
+              <span class="card-photo-count">04 fotos</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-body">
+              <p class="card-location">Jardim Europa · São Paulo</p>
+              <h3 class="card-title">Casa Horizonte</h3>
+              <div class="card-meta">
+                <span>4 suítes</span
+                ><span class="sep" aria-hidden="true"></span
+                ><span>620 m²</span>
+                <span class="card-price">R$ 12.800.000</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <article class="property-card">
+          <a
+            class="card-link"
+            href="imoveis/villa-serena.html"
+            aria-label="Conhecer a Villa Serena, no Jardim Paulistano"
+          >
+            <div class="card-media">
+              <img
+                src="../../img/17947890/1000x780.jpeg"
+                alt="Living elegante com mármore e escada da Villa Serena"
+                width="1000"
+                height="780"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="card-tag">Recém-chegada</span>
+              <span class="card-photo-count">04 fotos</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-body">
+              <p class="card-location">Jardim Paulistano · São Paulo</p>
+              <h3 class="card-title">Villa Serena</h3>
+              <div class="card-meta">
+                <span>4 suítes</span
+                ><span class="sep" aria-hidden="true"></span
+                ><span>540 m²</span>
+                <span class="card-price">R$ 18.500.000</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div class="col-md-12 col-lg-4 reveal">
+        <article class="property-card">
+          <a
+            class="card-link"
+            href="imoveis/refugio-da-mata.html"
+            aria-label="Conhecer o Refúgio da Mata, no Alto de Pinheiros"
+          >
+            <div class="card-media">
+              <img
+                src="../../img/34569487/1000x780.jpeg"
+                alt="Villa tropical cercada por vegetação e piscina ao pôr do sol"
+                width="1000"
+                height="780"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="card-tag">Seleção Casa</span>
+              <span class="card-photo-count">04 fotos</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-body">
+              <p class="card-location">Alto de Pinheiros · São Paulo</p>
+              <h3 class="card-title">Refúgio da Mata</h3>
+              <div class="card-meta">
+                <span>5 suítes</span
+                ><span class="sep" aria-hidden="true"></span
+                ><span>710 m²</span>
+                <span class="card-price">R$ 9.400.000</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

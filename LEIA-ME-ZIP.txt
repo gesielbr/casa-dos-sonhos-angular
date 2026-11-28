@@ -1,0 +1,11 @@
+Casa dos Sonhos - Angular 22
+
+- casa-dos-sonhos-angular/ = projeto Angular (README.md dentro explica como rodar)
+- backup-original/ = copia intacta do projeto componentizado anterior
+
+Como rodar:
+  cd casa-dos-sonhos-angular
+  npm install
+  npm start
+
+Copie a pasta img/ do backup-original/img/ para casa-dos-sonhos-angular/public/img/ antes de rodar.

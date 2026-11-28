@@ -1,0 +1,30 @@
+<!-- components/footer/footer.html — fragmento, sem <html>/<head>/<body>. Carregado pelo js/loader.js em index.html e nas páginas de imóvel. -->
+<!-- Rodapé. Links #... reescritos para ../index.html#... nas páginas de imóvel pelo footer.js. -->
+<!-- Imagens: caminho ../../img/... (relativo a este arquivo). O loader reescreve para ./img/... ou ../img/... conforme a página que o carrega. -->
+<footer class="site-footer">
+  <div class="container footer-row">
+    <a
+      href="#inicio"
+      class="brand"
+      aria-label="Casa dos Sonhos, início"
+      data-home-top
+    >
+      <span class="brand-mark" aria-hidden="true">c.</span>
+      <span class="brand-name"
+        >casa dos sonhos<small>IMÓVEIS COM HISTÓRIA</small></span
+      >
+    </a>
+    <nav class="footer-links" aria-label="Navegação do rodapé">
+      <a href="#selecionados">Imóveis</a>
+      <a href="#sobre">Nossa curadoria</a>
+      <a href="#proprietarios">Para proprietários</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="footer-meta">
+      <span>© 2026 Casa dos Sonhos · CRECI J-12345</span>
+      <a href="#inicio" class="footer-top" data-home-top
+        >Voltar ao topo ↑</a
+      >
+    </div>
+  </div>
+</footer>

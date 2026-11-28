@@ -1,0 +1,34 @@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel" [class.show]="ui.menuOpen()" [attr.aria-hidden]="!ui.menuOpen()">
+  <div class="offcanvas-header">
+    <a [routerLink]="['/']" fragment="inicio" class="brand" aria-label="Casa dos Sonhos, início" (click)="close()">
+      <span class="brand-mark" aria-hidden="true">c.</span>
+      <span class="brand-name" id="mobileMenuLabel">casa dos sonhos<small>IMÓVEIS COM HISTÓRIA</small></span>
+    </a>
+    <button type="button" class="btn-close" (click)="close()" aria-label="Fechar menu"></button>
+  </div>
+  <div class="offcanvas-body">
+    <nav class="mobile-nav" aria-label="Navegação principal no celular">
+      <a [routerLink]="['/']" fragment="selecionados" (click)="close()">Imóveis <span>01</span></a>
+      <a [routerLink]="['/']" fragment="sobre" (click)="close()">Nossa curadoria <span>02</span></a>
+      <a [routerLink]="['/']" fragment="proprietarios" (click)="close()">Para proprietários <span>03</span></a>
+      @if (isPropertyPage()) {
+        <a [routerLink]="[]" fragment="interesse" (click)="close()">Fale com um especialista <span>04</span></a>
+      } @else {
+        <a [routerLink]="['/']" fragment="contato" (click)="close()">Fale com um especialista <span>04</span></a>
+      }
+    </nav>
+    <div class="offcanvas-contact">
+      <p class="eyebrow mb-2">Atendimento pessoal</p>
+      <p class="mb-1">Seg–Sáb, das 9h às 18h</p>
+      <p class="mb-3"><a href="tel:+551140028922">+55 11 4002-8922</a></p>
+      @if (isPropertyPage()) {
+        <a class="btn btn-forest" [routerLink]="[]" fragment="interesse" (click)="close()">Começar uma conversa <span class="btn-arrow" aria-hidden="true">→</span></a>
+      } @else {
+        <a class="btn btn-forest" [routerLink]="['/']" fragment="contato" (click)="close()">Começar uma conversa <span class="btn-arrow" aria-hidden="true">→</span></a>
+      }
+    </div>
+  </div>
+</div>
+@if (ui.menuOpen()) {
+  <div class="offcanvas-backdrop fade show" (click)="close()"></div>
+}

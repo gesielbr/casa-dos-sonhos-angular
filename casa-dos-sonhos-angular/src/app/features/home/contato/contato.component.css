@@ -1,0 +1,54 @@
+/* CONTATO — lista de contato (o formulário em si está em base.css, compartilhado com Interesse) — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.contact-copy p {
+  max-width: 25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.contact-list-item .label {
+  display: block;
+  margin-bottom: 0.1rem;
+  color: var(--gold-ink);
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.contact-list-item a,
+.contact-list-item strong {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-list-item a:hover {
+  color: var(--gold-ink);
+}
+
+@media (max-width: 767.98px) {
+  .contact-copy {
+      margin-bottom: 1.6rem;
+  
+  }
+
+}

@@ -1,0 +1,66 @@
+<!-- components/interesse/interesse.html — fragmento, sem <html>/<head>/<body>. -->
+<!-- Nas páginas em /imoveis/ este mesmo markup está INLINE (para SEO). Este arquivo é a fonte de referência do componente. -->
+<section class="detail-lead" id="interesse">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="eyebrow eyebrow-light">Um convite para conhecer</p>
+        <h2 class="section-title section-title-light">Imagine-se<br /><em>aqui.</em></h2>
+        <p class="lead-copy mt-3" id="detailLeadCopy">Agende uma visita ou fale diretamente com nossa especialista sobre a Casa Horizonte.</p>
+        <div class="detail-contact">
+          <span id="detailContactLabel">MARINA COSTA</span>
+          <strong>Especialista Casa dos Sonhos</strong>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <div class="form-card">
+          <form class="lead-form needs-validation" id="detailLeadForm" novalidate data-form-label="Formulário de visita">
+            <div class="form-toolbar"><span><span class="step">01</span> — 03</span><span>Seu primeiro passo</span></div>
+            <h3>Vamos conversar?</h3>
+            <p class="form-intro" id="detailFormIntro">Fale sobre a Casa Horizonte e escolha o melhor horário para sua visita.</p>
+            <input type="hidden" name="property" id="detailProperty" value="Casa Horizonte" />
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="detailName">Seu nome</label>
+                <input class="form-control" id="detailName" name="name" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required />
+                <div class="invalid-feedback">Informe seu nome.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="detailEmail">E-mail</label>
+                <input class="form-control" id="detailEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+                <div class="invalid-feedback">Informe um e-mail válido.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="detailPhone">WhatsApp</label>
+                <input class="form-control" id="detailPhone" name="phone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required />
+                <div class="invalid-feedback">Informe seu WhatsApp.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="detailInterest">O que você procura?</label>
+                <select class="form-select" id="detailInterest" name="interest" required>
+                  <option value="" selected disabled>Selecione uma opção</option>
+                  <option value="conhecer">Quero agendar uma visita</option>
+                  <option value="comprar">Quero comprar outro imóvel</option>
+                  <option value="vender">Quero vender meu imóvel</option>
+                  <option value="outro">Tenho outro assunto</option>
+                </select>
+                <div class="invalid-feedback">Selecione uma opção.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="detailMessage">Uma breve mensagem <span class="text-muted-brand fw-normal">(opcional)</span></label>
+                <input class="form-control" id="detailMessage" name="message" type="text" placeholder="Preferência de dia e horário..." />
+              </div>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" id="detailConsent" name="consent" type="checkbox" required />
+              <label class="form-check-label" for="detailConsent">Concordo em ser contatado(a) pela Casa dos Sonhos sobre esta visita.</label>
+              <div class="invalid-feedback">Marque esta opção para continuar.</div>
+            </div>
+            <button class="btn btn-forest form-submit" type="submit">Solicitar contato <span class="btn-arrow" aria-hidden="true">→</span></button>
+            <small class="form-note">Demonstração local: os dados não são enviados nem armazenados.</small>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

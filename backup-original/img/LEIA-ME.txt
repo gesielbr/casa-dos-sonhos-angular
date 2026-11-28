@@ -1,0 +1,2 @@
+img/ — copie aqui a pasta img/ do projeto original (todas as fotos). Este zip não inclui as fotos, só o código.
+Estrutura esperada: img/<id-da-foto>/<variante>.jpeg  (ex.: img/8134748/1000x780.jpeg)

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="description" content="Casa dos Sonhos: uma curadoria de imóveis extraordinários em São Paulo. Casas exclusivas, atendimento pessoal e histórias para morar." />
+    <meta property="og:title" content="Casa dos Sonhos | Imóveis com história" />
+    <meta property="og:description" content="Uma curadoria de casas singulares para quem sabe que luxo é encontrar o seu lugar no mundo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://www.casadossonhos.com.br/" />
+    <link rel="canonical" href="https://www.casadossonhos.com.br/" />
+    <title>Casa dos Sonhos | Imóveis com história</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23243b31'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23d9c2a1'%3Ec%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Base compartilhada (tokens, tipografia, botões, formulários). O CSS de cada componente é carregado pelo loader. -->
+    <link rel="stylesheet" href="./css/base.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "Casa dos Sonhos",
+      "url": "https://www.casadossonhos.com.br/",
+      "telephone": "+55-11-4002-8922",
+      "email": "ola@casadossonhos.com.br",
+      "address": { "@type": "PostalAddress", "streetAddress": "Rua Haddock Lobo, 1480 · Jardins", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" }
+    }
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-white text-dark" style="z-index: 2001" href="#conteudo">Ir para o conteúdo</a>
+
+    <!-- Componentes carregados pelo js/loader.js. Cada placeholder vira o HTML do componente. -->
+    <div data-component="header" data-include="components/header/header.html" data-css="components/header/header.css" data-js="components/header/header.js"></div>
+    <div data-component="navbar" data-include="components/navbar/navbar.html" data-css="components/navbar/navbar.css" data-js="components/navbar/navbar.js"></div>
+
+    <main id="conteudo" tabindex="-1">
+      <div data-component="hero" data-include="components/hero/hero.html" data-css="components/hero/hero.css" data-js="components/hero/hero.js"></div>
+      <div data-component="sobre" data-include="components/sobre/sobre.html" data-css="components/sobre/sobre.css" data-js="components/sobre/sobre.js"></div>
+      <div data-component="selecionados" data-include="components/selecionados/selecionados.html" data-css="components/selecionados/selecionados.css" data-js="components/selecionados/selecionados.js"></div>
+      <div data-component="proprietarios" data-include="components/proprietarios/proprietarios.html" data-css="components/proprietarios/proprietarios.css" data-js="components/proprietarios/proprietarios.js"></div>
+      <div data-component="contato" data-include="components/contato/contato.html" data-css="components/contato/contato.css" data-js="components/contato/contato.js"></div>
+    </main>
+
+    <div data-component="footer" data-include="components/footer/footer.html" data-css="components/footer/footer.css" data-js="components/footer/footer.js"></div>
+
+    <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+    <noscript><p class="container py-4">Ative o JavaScript para carregar as seções desta página (elas são componentes carregados pelo js/loader.js).</p></noscript>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./js/properties-data.js" defer></script>
+    <script src="./js/forms.js" defer></script>
+    <script src="./js/loader.js" defer></script>
+  </body>
+</html>

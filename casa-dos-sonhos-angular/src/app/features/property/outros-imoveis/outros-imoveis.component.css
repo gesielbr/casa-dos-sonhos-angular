@@ -1,0 +1,211 @@
+/* SELECIONADOS — grade de imóveis / cards — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.heading-aside {
+  max-width: 21rem;
+  margin-left: auto;
+}
+
+.heading-aside p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.property-card,
+.property-card .card-link {
+  height: 100%;
+}
+
+.property-card .card-link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.05;
+  background: #d9d8d0;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 23, 18, 0.42) 0%,
+    rgba(10, 23, 18, 0) 48%
+  );
+  pointer-events: none;
+}
+
+.card-link:hover .card-media img,
+.card-link:focus-visible .card-media img {
+  transform: scale(1.045);
+}
+
+.card-tag {
+  position: absolute;
+  z-index: 2;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.48rem 0.62rem;
+  background: rgba(246, 245, 241, 0.95);
+  color: var(--forest);
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.card-photo-count {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.15rem;
+  left: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1rem;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card-link:hover .card-arrow {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--forest);
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.15rem;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.02em;
+}
+
+.card-location::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.card-title {
+  margin: 0 0 0.95rem;
+  color: var(--forest);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.7rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(36, 59, 49, 0.17);
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.card-meta .sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b5b8b0;
+}
+
+.card-price {
+  margin-left: auto;
+  color: var(--forest);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+@media (max-width: 991.98px) {
+  .heading-aside {
+      margin-left: 0;
+      max-width: 28rem;
+  
+  }
+
+}
+
+@media (max-width: 767.98px) {
+  .property-card .card-media {
+      aspect-ratio: 4 / 3;
+  
+  }
+
+  .card-price {
+      margin-left: 0;
+      flex-basis: 100%;
+  
+  }
+
+  .card-title {
+      font-size: 1.8rem;
+  
+  }
+
+  .heading-aside {
+      margin-top: 0.8rem;
+  
+  }
+
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .property-grid > .col-md-12 .card-media {
+      aspect-ratio: 16 / 7.5;
+  
+  }
+
+}

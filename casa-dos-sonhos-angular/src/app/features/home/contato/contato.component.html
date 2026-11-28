@@ -1,0 +1,88 @@
+<section class="section" id="contato">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5 contact-copy">
+        <p class="eyebrow">Vamos começar por uma conversa</p>
+        <h2 class="section-title">
+          Seu próximo<br />capítulo começa<br /><em>aqui.</em>
+        </h2>
+        <p class="mt-3">
+          Conte um pouco sobre o que você procura. Um dos nossos
+          especialistas vai entrar em contato pessoalmente, sem pressa e
+          sem fórmulas prontas.
+        </p>
+        <div class="contact-list">
+          <div class="contact-list-item">
+            <div>
+              <span class="label">Atendimento personalizado</span>
+              <a href="tel:+551140028922">+55 11 4002-8922</a>
+            </div>
+          </div>
+          <div class="contact-list-item">
+            <div>
+              <span class="label">Conversas por e-mail</span>
+              <a href="mailto:ola@casadossonhos.com.br">ola@casadossonhos.com.br</a>
+            </div>
+          </div>
+          <div class="contact-list-item">
+            <div>
+              <span class="label">Onde estamos</span>
+              <strong> Rua Haddock Lobo, 1480 · Jardins, São Paulo</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <div class="form-card">
+          <form class="lead-form" id="homeLeadForm" novalidate (ngSubmit)="onSubmit($event)">
+            <div class="form-toolbar">
+              <span><span class="step">01</span> — 03</span>
+              <span>Seu primeiro passo</span>
+            </div>
+            <h3>Vamos conversar?</h3>
+            <p class="form-intro">
+              Preencha seus dados e conte o que você procura.
+            </p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="homeName">Seu nome</label>
+                <input class="form-control" id="homeName" name="name" type="text" autocomplete="name" placeholder="Como podemos te chamar?" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="homeEmail">E-mail</label>
+                <input class="form-control" id="homeEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="homePhone">WhatsApp</label>
+                <input class="form-control" id="homePhone" name="phone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="homeInterest">O que você procura?</label>
+                <select class="form-select" id="homeInterest" name="interest" [value]="interest()" (change)="interest.set($any($event.target).value)">
+                  <option value="" selected disabled>Selecione uma opção</option>
+                  <option value="comprar">Quero comprar um imóvel</option>
+                  <option value="vender">Quero vender meu imóvel</option>
+                  <option value="conhecer">Quero conhecer um imóvel</option>
+                  <option value="outro">Tenho outro assunto</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="homeMessage">Uma breve mensagem <span class="text-muted-brand fw-normal">(opcional)</span></label>
+                <input class="form-control" id="homeMessage" name="message" type="text" placeholder="Bairros, número de suítes, prazo..." />
+              </div>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" id="homeConsent" name="consent" type="checkbox" />
+              <label class="form-check-label" for="homeConsent">Concordo em ser contatado(a) pela Casa dos Sonhos sobre este atendimento.</label>
+            </div>
+            <button class="btn btn-forest form-submit" type="submit">
+              Solicitar contato
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <small class="form-note">Demonstração local: os dados não são enviados nem armazenados.</small>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

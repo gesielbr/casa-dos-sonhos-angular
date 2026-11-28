@@ -1,0 +1,11 @@
+Imagens utilizadas pelo projeto devem ficar nesta pasta, mantendo os caminhos relativos já presentes no HTML/JavaScript.
+Pastas esperadas:
+img/8134849/1920x1200.jpeg
+img/28652349/1920x1200.jpeg
+img/40808027/1920x1200.jpeg
+img/8134748/1000x780.jpeg
+img/17947890/1000x780.jpeg
+img/34569487/1000x780.jpeg
+img/8134748/1600x1000.jpeg
+
+Os arquivos de imagem não estavam incluídos no HTML enviado; esta pasta apenas documenta os caminhos esperados.

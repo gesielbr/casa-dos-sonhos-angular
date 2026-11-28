@@ -1,0 +1,8 @@
+<a class="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-white text-dark" style="z-index: 2001" href="#conteudo" (click)="focusContent($event)">Ir para o conteúdo</a>
+<app-header></app-header>
+<app-navbar></app-navbar>
+<main id="conteudo" tabindex="-1">
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>
+<app-toast></app-toast>

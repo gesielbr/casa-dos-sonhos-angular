@@ -1,0 +1,53 @@
+<!-- components/header/header.html — fragmento, sem <html>/<head>/<body>. Carregado pelo js/loader.js em index.html e nas páginas de imóvel. -->
+<!-- Cabeçalho fixo: marca, navegação desktop, CTA e botão do menu mobile. -->
+<!-- Imagens: caminho ../../img/... (relativo a este arquivo). O loader reescreve para ./img/... ou ../img/... conforme a página que o carrega. -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a
+      href="#inicio"
+      class="brand"
+      aria-label="Casa dos Sonhos, início"
+      data-home-top
+    >
+      <span class="brand-mark" aria-hidden="true">c.</span>
+      <span class="brand-name"
+        >casa dos sonhos<small>IMÓVEIS COM HISTÓRIA</small></span
+      >
+    </a>
+    <nav
+      class="desktop-nav d-none d-lg-flex"
+      aria-label="Navegação principal"
+    >
+      <a href="#selecionados">Imóveis</a>
+      <a href="#sobre">Nossa curadoria</a>
+      <a href="#proprietarios">Para proprietários</a>
+    </nav>
+    <div class="d-flex align-items-center gap-2 gap-md-3">
+      <a class="header-cta d-none d-xl-inline-flex" href="#contato"
+        >Fale com um especialista <span aria-hidden="true">↗</span></a
+      >
+      <button
+        class="menu-btn d-lg-none"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileMenu"
+        aria-controls="mobileMenu"
+        aria-label="Abrir menu de navegação"
+      >
+        <svg
+          width="19"
+          height="14"
+          viewBox="0 0 19 14"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M1 1h17M1 7h17M1 13h17"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

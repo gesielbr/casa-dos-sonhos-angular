@@ -1,0 +1,44 @@
+<section class="hero" id="inicio" aria-label="Imóveis em destaque" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+  <div class="hero-media" aria-hidden="true">
+    @for (slide of slides; track slide.slug; let i = $index) {
+      <img class="hero-img" [class.is-active]="i === heroIndex()" [src]="heroImgUrl(slide.image)" alt="" width="1920" height="1200" [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? null : 'lazy'" />
+    }
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-main">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-xl-11">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light">Imóveis extraordinários, escolhidos a dedo</p>
+            <h1 class="display-hero">O lugar certo<br />muda <em>tudo.</em></h1>
+            <p class="lead-copy">Uma curadoria de casas singulares para quem sabe que luxo é, antes de tudo, encontrar o seu lugar no mundo.</p>
+            <div class="hero-actions">
+              <a class="btn btn-brand" [routerLink]="['/']" fragment="selecionados">Encontrar meu próximo endereço <span class="btn-arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-outline-bone" [routerLink]="['/']" fragment="contato">Falar com um especialista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-foot">
+      <div class="hero-progress" aria-live="polite" [attr.aria-label]="'Imóvel ' + (heroIndex() + 1) + ' de ' + slides.length + ': ' + currentProperty().name + ', ' + currentProperty().shortLocation">
+        <strong id="heroCurrent">{{ (heroIndex() + 1).toString().padStart(2, '0') }}</strong>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <span>03</span>
+        <div class="hero-slot">
+          <strong id="heroName">{{ currentProperty().name }}</strong>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="hero-place" id="heroPlace">{{ currentProperty().shortLocation }}</span>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <a [routerLink]="['/']" fragment="selecionados" class="hero-scroll d-none d-lg-inline-flex">Explorar a curadoria <span aria-hidden="true">↓</span></a>
+        <button class="hero-btn" type="button" (click)="prev()" aria-label="Mostrar imóvel anterior" aria-controls="heroName">←</button>
+        <button class="hero-btn" type="button" (click)="next()" aria-label="Mostrar próximo imóvel" aria-controls="heroName">→</button>
+      </div>
+    </div>
+  </div>
+</section>

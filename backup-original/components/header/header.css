@@ -1,0 +1,136 @@
+/* HEADER — cabeçalho fixo, marca e navegação desktop — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1040;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(246, 245, 241, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.site-header.is-solid {
+  color: var(--forest);
+}
+
+.site-header.is-solid::before {
+  opacity: 1;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  height: var(--header-h);
+}
+
+.is-solid .brand-mark {
+  color: var(--gold-ink);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.5vw, 2.3rem);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.desktop-nav a {
+  position: relative;
+  padding-block: 0.45rem;
+  color: inherit;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.header-cta:hover {
+  color: inherit;
+  opacity: 1;
+}
+
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.is-solid .menu-btn {
+  border-color: var(--line);
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.is-solid .menu-btn:hover {
+  background: var(--sand);
+}
+
+@media (min-width: 992px) {
+  .desktop-nav {
+      display: flex;
+  
+  }
+
+}

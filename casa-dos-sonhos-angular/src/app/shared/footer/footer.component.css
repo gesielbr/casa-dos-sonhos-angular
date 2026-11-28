@@ -1,0 +1,77 @@
+/* FOOTER — rodapé — extraído de style.css original, sem alteração de valores visuais. */
+/* Caminhos de imagem (se houver url(...)) são relativos a este arquivo. */
+
+.site-footer {
+  padding-block: 1.8rem;
+  border-top: 1px solid var(--line);
+  background: var(--bone);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--forest);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+.footer-top {
+  text-decoration: none;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.site-footer .brand-name {
+  font-size: 1.15rem;
+}
+
+.site-footer .brand-mark {
+  color: var(--gold-ink);
+}
+
+@media (max-width: 767.98px) {
+  .footer-row {
+      align-items: flex-start;
+      flex-direction: column;
+  
+  }
+
+  .footer-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+  
+  }
+
+  .site-footer .brand-name {
+      font-size: 1.2rem;
+  
+  }
+
+}
