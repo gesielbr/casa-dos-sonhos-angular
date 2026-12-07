@@ -1,43 +1,145 @@
-<section class="hero" id="inicio" aria-label="Imóveis em destaque" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+<section
+  class="hero"
+  id="inicio"
+  role="region"
+  aria-roledescription="carrossel"
+  aria-label="Imóveis em destaque"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
   <div class="hero-media" aria-hidden="true">
     @for (slide of slides; track slide.slug; let i = $index) {
-      <img class="hero-img" [class.is-active]="i === heroIndex()" [src]="heroImgUrl(slide.image)" alt="" width="1920" height="1200" [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? null : 'lazy'" />
+      <img
+        class="hero-img"
+        [class.is-active]="i === heroIndex()"
+        [src]="heroImgUrl(slide.image)"
+        alt=""
+        width="1920"
+        height="1200"
+        [attr.fetchpriority]="i === 0 ? 'high' : null"
+        [attr.loading]="i === 0 ? null : 'lazy'"
+      />
     }
   </div>
+
   <div class="hero-shade" aria-hidden="true"></div>
+
   <div class="hero-main">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-xl-11">
+        <div class="col-12">
           <div class="hero-copy">
-            <p class="eyebrow eyebrow-light">Imóveis extraordinários, escolhidos a dedo</p>
-            <h1 class="display-hero">O lugar certo<br />muda <em>tudo.</em></h1>
-            <p class="lead-copy">Uma curadoria de casas singulares para quem sabe que luxo é, antes de tudo, encontrar o seu lugar no mundo.</p>
+            <p class="eyebrow eyebrow-light">
+              Imóveis exclusivos para encontrar seu próximo lugar
+            </p>
+
+            <h1 class="display-hero pb-3">
+              Imóveis de alto padrão e luxo em Garopaba e região.
+            </h1>
+
+            <p class="lead-copy pb-3">
+              Uma seleção de casas, terrenos e propriedades de alto padrão em
+              Garopaba, Santa Catarina. Descubra oportunidades imobiliárias com
+              informações claras e uma experiência de busca transparente.
+            </p>
+
             <div class="hero-actions">
-              <a class="btn btn-brand" [routerLink]="['/']" fragment="selecionados">Encontrar meu próximo endereço <span class="btn-arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn-outline-bone" [routerLink]="['/']" fragment="contato">Falar com um especialista</a>
+              <a
+                class="btn btn-brand"
+                [routerLink]="['/']"
+                fragment="selecionados"
+              >
+                Encontrar meu próximo endereço
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a
+                class="btn btn-outline-bone"
+                [routerLink]="['/']"
+                fragment="contato"
+              >
+                Falar com um especialista
+              </a>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
   <div class="container">
     <div class="hero-foot">
-      <div class="hero-progress" aria-live="polite" [attr.aria-label]="'Imóvel ' + (heroIndex() + 1) + ' de ' + slides.length + ': ' + currentProperty().name + ', ' + currentProperty().shortLocation">
-        <strong id="heroCurrent">{{ (heroIndex() + 1).toString().padStart(2, '0') }}</strong>
+      <div
+        class="hero-progress"
+        role="group"
+        aria-label="Informações do imóvel em destaque"
+      >
+        <strong id="heroCurrent" aria-hidden="true">{{
+          (heroIndex() + 1).toString().padStart(2, "0")
+        }}</strong>
+
         <span class="hero-rule" aria-hidden="true"></span>
-        <span>03</span>
-        <div class="hero-slot">
+
+        <span aria-hidden="true">{{
+          slides.length.toString().padStart(2, "0")
+        }}</span>
+
+        <div
+          class="hero-slot"
+          id="hero-slot"
+          role="group"
+          aria-live="polite"
+          aria-atomic="true"
+          [attr.aria-label]="
+            'Imóvel ' +
+            (heroIndex() + 1) +
+            ' de ' +
+            slides.length +
+            ': ' +
+            currentProperty().name +
+            ', ' +
+            currentProperty().shortLocation
+          "
+        >
           <strong id="heroName">{{ currentProperty().name }}</strong>
+
           <span class="dot" aria-hidden="true"></span>
-          <span class="hero-place" id="heroPlace">{{ currentProperty().shortLocation }}</span>
+
+          <span class="hero-place" id="heroPlace">{{
+            currentProperty().shortLocation
+          }}</span>
         </div>
       </div>
+
       <div class="hero-controls">
-        <a [routerLink]="['/']" fragment="selecionados" class="hero-scroll d-none d-lg-inline-flex">Explorar a curadoria <span aria-hidden="true">↓</span></a>
-        <button class="hero-btn" type="button" (click)="prev()" aria-label="Mostrar imóvel anterior" aria-controls="heroName">←</button>
-        <button class="hero-btn" type="button" (click)="next()" aria-label="Mostrar próximo imóvel" aria-controls="heroName">→</button>
+        <a
+          [routerLink]="['/']"
+          fragment="selecionados"
+          class="hero-scroll d-none d-lg-inline-flex"
+        >
+          Explorar a curadoria
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <button
+          class="hero-btn"
+          type="button"
+          (click)="prev()"
+          aria-label="Mostrar imóvel anterior"
+          aria-controls="hero-slot"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+
+        <button
+          class="hero-btn"
+          type="button"
+          (click)="next()"
+          aria-label="Mostrar próximo imóvel"
+          aria-controls="hero-slot"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </div>

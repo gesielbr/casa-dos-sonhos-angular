@@ -46,7 +46,7 @@
   const properties = {
     horizonte: {
       name: "Casa Horizonte", code: "CDS-0248", tag: "Exclusividade",
-      shortLocation: "Jardim Europa · São Paulo", location: "Jardim Europa · São Paulo, SP",
+      shortLocation: "Garopaba · Santa Catarina", location: "Garopaba · Santa Catarina, SC",
       price: "R$ 12.800.000", priceNote: "Condomínio e IPTU sob consulta",
       stats: ["4 suítes", "620 m² construídos", "5 vagas"],
       headline: "Uma casa feita para <em>viver por inteiro.</em>",
@@ -67,7 +67,7 @@
     },
     "villa-serena": {
       name: "Villa Serena", code: "CDS-0251", tag: "Recém-chegada",
-      shortLocation: "Jardim Paulistano · São Paulo", location: "Jardim Paulistano · São Paulo, SP",
+      shortLocation: "Garopaba · Santa Catarina", location: "Garopaba · Santa Catarina, SC",
       price: "R$ 18.500.000", priceNote: "Condomínio, IPTU e mobiliário sob consulta",
       stats: ["4 suítes", "540 m² construídos", "4 vagas"],
       headline: "Um refúgio urbano com <em>alma clássica.</em>",
@@ -88,7 +88,7 @@
     },
     "refugio-da-mata": {
       name: "Refúgio da Mata", code: "CDS-0255", tag: "Seleção Casa",
-      shortLocation: "Alto de Pinheiros · São Paulo", location: "Alto de Pinheiros · São Paulo, SP",
+      shortLocation: "Garopaba · Santa Catarina", location: "Garopaba · Santa Catarina, SC",
       price: "R$ 9.400.000", priceNote: "IPTU sob consulta · Condomínio sem mensalidade",
       stats: ["5 suítes", "710 m² construídos", "6 vagas"],
       headline: "Onde a cidade encontra <em>a natureza.</em>",

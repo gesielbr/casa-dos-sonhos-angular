@@ -157,7 +157,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 2rem;
   line-height: 1;
   letter-spacing: -0.015em;
 }
@@ -165,9 +165,9 @@ section[id] {
 .brand-name small {
   margin-top: 0.32rem;
   font-family: "Manrope", sans-serif;
-  font-size: 0.42rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1rem;
   line-height: 1.3;
   opacity: 0.66;
 }
@@ -268,7 +268,7 @@ section[id] {
   gap: 0.9rem;
   padding: 0.95rem 1.3rem;
   border-radius: 1px;
-  font-size: 0.65rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   line-height: 1.25;
@@ -594,67 +594,62 @@ section[id] {
 
 @media (max-width: 991.98px) {
   :root {
-      --header-h: 74px;
-  
+    --header-h: 74px;
   }
 
   .detail-sidebar {
-      margin-top: 2.2rem;
-  
+    margin-top: 2.2rem;
   }
-
 }
 
 @media (max-width: 767.98px) {
   .section {
-      padding-block: 3.6rem;
-  
+    padding-block: 3.6rem;
   }
 
   .section-title {
-      font-size: clamp(2.25rem, 9vw, 3rem);
-  
+    font-size: clamp(2.25rem, 9vw, 3rem);
   }
 
   .form-card {
-      box-shadow: none;
-  
+    box-shadow: none;
   }
 
   .detail-sidebar {
-      margin-top: 1.8rem;
-  
+    margin-top: 1.8rem;
   }
-
 }
 
+/* SM — até 575.98px */
 @media (max-width: 575.98px) {
   .btn {
-      justify-content: space-between;
-  
+    justify-content: space-between;
   }
 
+  .brand-name {
+    font-size: 1.5rem;
+  }
+
+  .brand-name small {
+    letter-spacing: unset;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
-      scroll-behavior: auto;
-  
+    scroll-behavior: auto;
   }
 
   *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-  
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
   .js .reveal {
-      opacity: 1;
-      transform: none;
-  
+    opacity: 1;
+    transform: none;
   }
-
 }
