@@ -1,10 +1,29 @@
 <div class="property-view">
   <div class="container">
     <div class="detail-topbar">
-      <a [routerLink]="['/']" fragment="selecionados" class="back-link">← Voltar aos imóveis</a>
+      <a [routerLink]="['/']" fragment="selecionados" class="back-link"
+        >← Voltar aos imóveis</a
+      >
       <span class="detail-code">{{ property.code }}</span>
-      <button class="share-btn" type="button" aria-label="Compartilhar este imóvel" (click)="shareProperty()">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 7.2 10.5 4M5.5 8.8l5 3.2M4.5 12.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11-9a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-11 4.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" stroke="currentColor" stroke-width="1.1" /></svg>
+      <button
+        class="share-btn"
+        type="button"
+        aria-label="Compartilhar este imóvel"
+        (click)="shareProperty()"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5.5 7.2 10.5 4M5.5 8.8l5 3.2M4.5 12.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11-9a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-11 4.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"
+            stroke="currentColor"
+            stroke-width="1.1"
+          />
+        </svg>
         <span>{{ shareLabel() }}</span>
       </button>
     </div>
@@ -12,30 +31,94 @@
   <div class="container">
     <div class="row g-2 g-lg-3">
       <div class="col-12 col-lg-9">
-        <div class="gallery-main" tabindex="0" role="group" aria-label="Galeria de fotos do imóvel" (keydown)="onGalleryKeydown($event)">
-          <img [src]="galleryImgUrl(currentPhoto().image, 1600, 1000)" [alt]="currentPhoto().alt" width="1600" height="1000" />
+        <div
+          class="gallery-main"
+          tabindex="0"
+          role="group"
+          aria-label="Galeria de fotos do imóvel"
+          (keydown)="onGalleryKeydown($event)"
+        >
+          <img
+            [src]="galleryImgUrl(currentPhoto().image, 1600, 1000)"
+            [alt]="currentPhoto().alt"
+            width="1600"
+            height="1000"
+          />
           <div class="gallery-top">
-            <span class="gallery-counter">{{ (galleryIndex() + 1).toString().padStart(2, '0') }} / {{ property.photos.length.toString().padStart(2, '0') }}</span>
+            <span class="gallery-counter"
+              >{{ (galleryIndex() + 1).toString().padStart(2, "0") }} /
+              {{ property.photos.length.toString().padStart(2, "0") }}</span
+            >
             <span class="gallery-badge">{{ property.tag }}</span>
           </div>
           <div class="gallery-bottom">
             <span class="gallery-caption">{{ currentPhoto().label }}</span>
             <div class="gallery-controls">
-              <button type="button" (click)="prevPhoto()" aria-label="Foto anterior">←</button>
-              <button type="button" (click)="nextPhoto()" aria-label="Próxima foto">→</button>
+              <button
+                type="button"
+                (click)="prevPhoto()"
+                aria-label="Foto anterior"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                (click)="nextPhoto()"
+                aria-label="Próxima foto"
+              >
+                →
+              </button>
             </div>
           </div>
         </div>
-        <div class="gallery-thumbs-mobile d-lg-none" role="group" aria-label="Miniaturas da galeria">
+        <div
+          class="gallery-thumbs-mobile d-lg-none"
+          role="group"
+          aria-label="Miniaturas da galeria"
+        >
           @for (photo of property.photos; track photo.image; let i = $index) {
-            <button type="button" class="gallery-thumb" [class.is-active]="i === galleryIndex()" (click)="showPhoto(i)" [attr.aria-label]="'Ver foto ' + (i + 1) + ': ' + photo.label" [attr.aria-pressed]="i === galleryIndex()"><img [src]="thumbImgUrl(photo.image)" alt="" width="420" height="315" loading="lazy" /></button>
+            <button
+              type="button"
+              class="gallery-thumb"
+              [class.is-active]="i === galleryIndex()"
+              (click)="showPhoto(i)"
+              [attr.aria-label]="'Ver foto ' + (i + 1) + ': ' + photo.label"
+              [attr.aria-pressed]="i === galleryIndex()"
+            >
+              <img
+                [src]="thumbImgUrl(photo.image)"
+                alt=""
+                width="420"
+                height="315"
+                loading="lazy"
+              />
+            </button>
           }
         </div>
       </div>
       <div class="col-lg-3 d-none d-lg-block gallery-thumbs-column">
-        <div class="gallery-thumbs-desktop" role="group" aria-label="Miniaturas da galeria">
+        <div
+          class="gallery-thumbs-desktop"
+          role="group"
+          aria-label="Miniaturas da galeria"
+        >
           @for (photo of property.photos; track photo.image; let i = $index) {
-            <button type="button" class="gallery-thumb" [class.is-active]="i === galleryIndex()" (click)="showPhoto(i)" [attr.aria-label]="'Ver foto ' + (i + 1) + ': ' + photo.label" [attr.aria-pressed]="i === galleryIndex()"><img [src]="thumbImgUrl(photo.image)" alt="" width="420" height="315" loading="lazy" /></button>
+            <button
+              type="button"
+              class="gallery-thumb"
+              [class.is-active]="i === galleryIndex()"
+              (click)="showPhoto(i)"
+              [attr.aria-label]="'Ver foto ' + (i + 1) + ': ' + photo.label"
+              [attr.aria-pressed]="i === galleryIndex()"
+            >
+              <img
+                [src]="thumbImgUrl(photo.image)"
+                alt=""
+                width="420"
+                height="315"
+                loading="lazy"
+              />
+            </button>
           }
         </div>
       </div>
@@ -45,20 +128,29 @@
     <div class="row g-4 g-lg-5">
       <div class="col-lg-7">
         <p class="eyebrow">Seleção Casa dos Sonhos · {{ property.code }}</p>
-        <h1 class="detail-heading" tabindex="-1"><span style="color: var(--forest)">{{ property.name }}</span><span class="detail-period" style="color: var(--gold)">.</span></h1>
+        <h1 class="detail-heading" tabindex="-1">
+          <span style="color: var(--forest)">{{ property.name }}</span
+          ><span class="detail-period" style="color: var(--gold)">.</span>
+        </h1>
         <p class="detail-location">{{ property.location }}</p>
         <ul class="detail-stats">
-          @for (stat of property.stats; track stat) { <li>{{ stat }}</li> }
+          @for (stat of property.stats; track stat) {
+            <li>{{ stat }}</li>
+          }
         </ul>
         <div class="detail-copy">
           <h2 [innerHTML]="property.headline"></h2>
           <div>
-            @for (paragraph of property.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }
+            @for (paragraph of property.paragraphs; track paragraph) {
+              <p>{{ paragraph }}</p>
+            }
           </div>
           <div class="features">
             <h3>O que torna esta casa especial</h3>
             <ul class="feature-list">
-              @for (feature of property.features; track feature) { <li>{{ feature }}</li> }
+              @for (feature of property.features; track feature) {
+                <li>{{ feature }}</li>
+              }
             </ul>
           </div>
         </div>
@@ -69,19 +161,47 @@
             <p class="eyebrow">Valor de venda</p>
             <strong class="price-value">{{ property.price }}</strong>
             <p class="price-note">{{ property.priceNote }}</p>
-            <a class="btn btn-forest" [routerLink]="[]" fragment="interesse" (click)="ui.setPreset('conhecer')">Agendar uma visita <span class="btn-arrow" aria-hidden="true">→</span></a>
-            <a class="price-secondary" [routerLink]="[]" fragment="interesse" (click)="ui.setPreset('conhecer')">Falar com o especialista <span aria-hidden="true">↗</span></a>
+            <a
+              class="btn btn-forest"
+              [routerLink]="[]"
+              fragment="interesse"
+              (click)="ui.setPreset('conhecer')"
+              >Agendar uma visita
+              <span class="btn-arrow" aria-hidden="true">→</span></a
+            >
+            <a
+              class="price-secondary"
+              [routerLink]="[]"
+              fragment="interesse"
+              (click)="ui.setPreset('conhecer')"
+              >Falar com o especialista <span aria-hidden="true">↗</span></a
+            >
           </div>
           <div class="agent-card">
-            <div class="avatar" aria-hidden="true">{{ property.agent.initials }}</div>
+            <div class="avatar" aria-hidden="true">
+              {{ property.agent.initials }}
+            </div>
             <div class="agent-info">
               <span>SEU ESPECIALISTA</span>
               <strong>{{ property.agent.name }}</strong>
               <small>{{ property.agent.role }}</small>
             </div>
-            <a class="agent-link" [routerLink]="[]" fragment="interesse" (click)="ui.setPreset('conhecer')" [attr.aria-label]="'Falar com ' + property.agent.name + ' sobre ' + property.name">↗</a>
+            <a
+              class="agent-link"
+              [routerLink]="[]"
+              fragment="interesse"
+              (click)="ui.setPreset('conhecer')"
+              [attr.aria-label]="
+                'Falar com ' + property.agent.name + ' sobre ' + property.name
+              "
+              >↗</a
+            >
           </div>
-          <p class="detail-note">Uma visita pode mudar tudo.<br /><strong>Agende um horário exclusivo.</strong></p>
+          <p class="detail-note">
+            Uma visita pode mudar tudo.<br /><strong
+              >Agende um horário exclusivo.</strong
+            >
+          </p>
         </div>
       </aside>
     </div>

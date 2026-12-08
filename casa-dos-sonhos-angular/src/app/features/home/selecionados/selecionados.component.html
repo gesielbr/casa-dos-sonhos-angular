@@ -1,33 +1,63 @@
 <section class="section bg-sand" id="selecionados">
   <div class="container">
     <div class="row align-items-end g-3 g-lg-4 mb-4 mb-lg-5">
-      <div class="col-lg-7">
+      <div class="col-sm-6 col-md-6 col-lg-7">
         <p class="eyebrow">Uma seleção para chamar de sua</p>
         <h2 class="section-title">Endereços com<br /><em>algo a mais.</em></h2>
       </div>
-      <div class="col-lg-5">
+      <div class="col-sm-6 col-md-6 col-lg-5 text-center text-sm-end">
         <div class="heading-aside">
-          <p>Casas que encantam antes mesmo de abrir a porta.</p>
-          <a class="text-link" [routerLink]="['/']" fragment="contato" (click)="ui.setPreset('comprar')">Receba a curadoria completa <span aria-hidden="true">→</span></a>
+          <p class="text-start text-sm-end">
+            Casas que encantam antes mesmo de abrir a porta.
+          </p>
+          <a
+            class="text-link"
+            [routerLink]="['/']"
+            fragment="contato"
+            (click)="ui.setPreset('comprar')"
+            >Receba a curadoria completa <span aria-hidden="true">→</span></a
+          >
         </div>
       </div>
     </div>
     <div class="row property-grid g-4 g-lg-5">
       @for (property of properties; track property.slug; let i = $index) {
-        <div [class]="i < 2 ? 'col-md-6 col-lg-4 reveal' : 'col-md-12 col-lg-4 reveal'">
+        <div
+          [class]="
+            i < 2 ? 'col-md-6 col-lg-4 reveal' : 'col-md-12 col-lg-4 reveal'
+          "
+        >
           <article class="property-card">
-            <a class="card-link" [routerLink]="['/imoveis', property.slug]" [attr.aria-label]="property.selecionadosAriaLabel">
+            <a
+              class="card-link"
+              [routerLink]="['/imoveis', property.slug]"
+              [attr.aria-label]="property.selecionadosAriaLabel"
+            >
               <div class="card-media">
-                <img [src]="cardImgUrl(property.cardImage)" [alt]="property.cardAlt" width="1000" height="780" loading="lazy" decoding="async" />
+                <img
+                  [src]="cardImgUrl(property.cardImage)"
+                  [alt]="property.cardAlt"
+                  width="1000"
+                  height="780"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span class="card-tag">{{ property.tag }}</span>
-                <span class="card-photo-count">{{ property.photos.length.toString().padStart(2, '0') }} fotos</span>
+                <span class="card-photo-count"
+                  >{{
+                    property.photos.length.toString().padStart(2, "0")
+                  }}
+                  fotos</span
+                >
                 <span class="card-arrow" aria-hidden="true">↗</span>
               </div>
               <div class="card-body">
                 <p class="card-location">{{ property.shortLocation }}</p>
                 <h3 class="card-title">{{ property.name }}</h3>
                 <div class="card-meta">
-                  <span>{{ property.cardSuites }}</span><span class="sep" aria-hidden="true"></span><span>{{ property.cardArea }}</span>
+                  <span>{{ property.cardSuites }}</span
+                  ><span class="sep" aria-hidden="true"></span
+                  ><span>{{ property.cardArea }}</span>
                   <span class="card-price">{{ property.price }}</span>
                 </div>
               </div>

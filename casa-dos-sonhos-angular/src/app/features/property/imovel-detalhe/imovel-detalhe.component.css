@@ -12,7 +12,7 @@
   gap: 1rem;
   padding-block: 0.85rem 1.2rem;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 1.2rem;
 }
 
 .back-link {
@@ -30,7 +30,7 @@
 
 .detail-code {
   margin: 0 auto 0 0.4rem;
-  font-size: 0.57rem;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -42,7 +42,7 @@
   border: 0;
   background: transparent;
   color: var(--forest);
-  font-size: 0.65rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -84,7 +84,7 @@
   padding: 0.42rem 0.6rem;
   background: rgba(14, 28, 22, 0.64);
   color: #fff;
-  font-size: 0.55rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.3;
@@ -109,7 +109,7 @@
 }
 
 .gallery-caption {
-  font-size: 0.57rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.13em;
   line-height: 1.5;
@@ -222,7 +222,7 @@
   gap: 0.4rem;
   margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 1.2rem;
 }
 
 .detail-location::before {
@@ -242,7 +242,7 @@
   border-block: 1px solid var(--line);
   list-style: none;
   color: #4e584f;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
 }
 
 .detail-stats li {
@@ -284,7 +284,7 @@
   max-width: 40rem;
   margin: 0 0 1rem;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 1.2rem;
   line-height: 1.9;
 }
 
@@ -313,17 +313,17 @@
   position: relative;
   padding-left: 1.25rem;
   color: #4e584f;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   line-height: 1.6;
 }
 
 .feature-list li::before {
   content: "✓";
   position: absolute;
-  top: -1px;
+  top: 0;
   left: 0;
   color: var(--gold-ink);
-  font-size: 0.8rem;
+  font-size: 1.2rem;
 }
 
 .sticky-sidebar {
@@ -339,7 +339,7 @@
 
 .price-card .eyebrow {
   margin-bottom: 0.8rem;
-  font-size: 0.54rem;
+  font-size: 1rem;
 }
 
 .price-value {
@@ -354,7 +354,7 @@
 .price-note {
   margin: 0 0 1.15rem;
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 1rem;
 }
 
 .price-card .btn {
@@ -368,7 +368,7 @@
   gap: 0.35rem;
   margin-top: 0.8rem;
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 1rem;
   text-decoration: none;
 }
 
@@ -388,13 +388,13 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   background: var(--sand);
   color: var(--forest);
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
 
 .agent-info {
@@ -405,7 +405,7 @@
 
 .agent-info span {
   color: var(--muted);
-  font-size: 0.5rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -413,14 +413,14 @@
 .agent-info strong {
   color: var(--forest);
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.3;
 }
 
 .agent-info small {
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 1.2rem;
 }
 
 .agent-card .agent-link {
@@ -446,7 +446,7 @@
   margin: 1rem 0 0;
   color: var(--muted);
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-style: italic;
   line-height: 1.65;
 }
@@ -458,88 +458,70 @@
 
 @media (min-width: 992px) {
   .sticky-sidebar {
-      position: sticky;
-  
+    position: sticky;
   }
 
   .gallery-thumbs-column {
-      position: relative;
-  
+    position: relative;
   }
 
   .gallery-thumbs-desktop {
-      position: absolute;
-      inset: 0;
-      height: auto;
-  
+    position: absolute;
+    inset: 0;
+    height: auto;
   }
-
 }
 
 @media (max-width: 991.98px) {
   .sticky-sidebar {
-      position: static;
-  
+    position: static;
   }
 
   .gallery-main {
-      aspect-ratio: 16 / 11;
-  
+    aspect-ratio: 16 / 11;
   }
-
 }
 
 @media (max-width: 767.98px) {
   .property-view {
-      padding-top: calc(var(--header-h) + 0.7rem);
-  
+    padding-top: calc(var(--header-h) + 0.7rem);
   }
 
   .detail-code {
-      display: none;
-  
+    display: none;
   }
 
   .detail-topbar {
-      padding-bottom: 0.75rem;
-  
+    padding-bottom: 0.75rem;
   }
 
   .gallery-main {
-      aspect-ratio: 4 / 3;
-  
+    aspect-ratio: 4 / 3;
   }
 
   .gallery-badge {
-      font-size: 0.48rem;
-  
+    font-size: 0.48rem;
   }
 
   .gallery-bottom {
-      padding: 2.2rem 0.7rem 0.7rem;
-  
+    padding: 2.2rem 0.7rem 0.7rem;
   }
 
   .gallery-controls button {
-      width: 36px;
-      height: 36px;
-  
+    width: 36px;
+    height: 36px;
   }
 
   .detail-copy h2 {
-      font-size: 1.75rem;
-  
+    font-size: 1.75rem;
   }
 
   .feature-list {
-      grid-template-columns: 1fr;
-      gap: 0.55rem;
-  
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
   }
 
   .detail-stats {
-      gap: 0.5rem 1.1rem;
-  
+    gap: 0.5rem 1.1rem;
   }
-
 }

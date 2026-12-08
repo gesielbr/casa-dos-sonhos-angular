@@ -96,6 +96,7 @@
   max-width: 25rem;
   margin: 1.5rem 0 1.9rem;
   color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
 }
 
 .hero-actions {
@@ -232,9 +233,7 @@
   }
 
   .hero-copy .lead-copy {
-    max-width: 21rem;
     margin: 1.2rem 0 1.5rem;
-    font-size: 0.82rem;
   }
 
   .hero-actions .btn {
@@ -321,11 +320,11 @@
   line-height: 1rem;
 }
 
-.hero-copy .lead-copy {
+/* .hero-copy .lead-copy {
   margin: 1.15rem 0 1.4rem;
   font-size: 1rem;
   line-height: 1.6;
-}
+} */
 
 .hero-actions .btn {
   padding: 0.8rem 1.1rem;

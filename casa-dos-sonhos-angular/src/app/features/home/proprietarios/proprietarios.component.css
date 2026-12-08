@@ -48,7 +48,7 @@
   flex-wrap: wrap;
   gap: 0.7rem 1.4rem;
   margin-top: 1.5rem;
-  font-size: 0.68rem;
+  font-size: 1.2rem;
 }
 
 .owner-contacts a {
@@ -62,9 +62,7 @@
 
 @media (max-width: 575.98px) {
   .owner-band .btn {
-      width: 100%;
-      justify-content: space-between;
-  
+    width: 100%;
+    justify-content: space-between;
   }
-
 }

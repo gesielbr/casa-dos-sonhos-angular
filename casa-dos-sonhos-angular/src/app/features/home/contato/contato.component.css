@@ -4,7 +4,7 @@
 .contact-copy p {
   max-width: 25rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   line-height: 1.85;
 }
 
@@ -28,7 +28,7 @@
   display: block;
   margin-bottom: 0.1rem;
   color: var(--gold-ink);
-  font-size: 0.53rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -39,6 +39,7 @@
   color: var(--forest);
   font-weight: 600;
   text-decoration: none;
+  font-size: 1.2rem;
 }
 
 .contact-list-item a:hover {
@@ -47,8 +48,6 @@
 
 @media (max-width: 767.98px) {
   .contact-copy {
-      margin-bottom: 1.6rem;
-  
+    margin-bottom: 1.6rem;
   }
-
 }

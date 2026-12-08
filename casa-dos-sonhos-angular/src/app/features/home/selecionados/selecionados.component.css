@@ -66,10 +66,10 @@
   padding: 0.48rem 0.62rem;
   background: rgba(246, 245, 241, 0.95);
   color: var(--forest);
-  font-size: 0.53rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  line-height: 1.2;
+  line-height: 1rem;
   text-transform: uppercase;
 }
 
@@ -79,7 +79,7 @@
   bottom: 1.15rem;
   left: 1rem;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.58rem;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -122,7 +122,7 @@
   gap: 0.35rem;
   margin: 0 0 0.3rem;
   color: var(--muted);
-  font-size: 0.63rem;
+  font-size: 1rem;
   letter-spacing: 0.02em;
 }
 
@@ -152,7 +152,7 @@
   padding-top: 0.8rem;
   border-top: 1px solid rgba(36, 59, 49, 0.17);
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 1rem;
 }
 
 .card-meta .sep {
@@ -165,47 +165,38 @@
 .card-price {
   margin-left: auto;
   color: var(--forest);
-  font-size: 0.68rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 @media (max-width: 991.98px) {
   .heading-aside {
-      margin-left: 0;
-      max-width: 28rem;
-  
+    margin-left: 0;
+    max-width: 28rem;
   }
-
 }
 
 @media (max-width: 767.98px) {
   .property-card .card-media {
-      aspect-ratio: 4 / 3;
-  
+    aspect-ratio: 4 / 3;
   }
 
   .card-price {
-      margin-left: 0;
-      flex-basis: 100%;
-  
+    margin-left: 0;
+    flex-basis: 100%;
   }
 
   .card-title {
-      font-size: 1.8rem;
-  
+    font-size: 1.8rem;
   }
 
   .heading-aside {
-      margin-top: 0.8rem;
-  
+    margin-top: 0.8rem;
   }
-
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
   .property-grid > .col-md-12 .card-media {
-      aspect-ratio: 16 / 7.5;
-  
+    aspect-ratio: 16 / 7.5;
   }
-
 }

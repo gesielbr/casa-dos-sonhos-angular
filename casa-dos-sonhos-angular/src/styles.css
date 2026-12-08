@@ -178,7 +178,7 @@ section[id] {
   gap: 0.7rem;
   margin: 0 0 clamp(1.2rem, 2.5vw, 1.8rem);
   color: var(--muted);
-  font-size: 0.61rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.19em;
   line-height: 1.6;
@@ -188,8 +188,8 @@ section[id] {
 .eyebrow::before {
   content: "";
   flex: 0 0 auto;
-  width: 2rem;
-  height: 1px;
+  width: 3rem;
+  height: 2px;
   background: var(--gold);
 }
 
@@ -227,7 +227,7 @@ section[id] {
 }
 
 .lead-copy {
-  font-size: clamp(0.88rem, 1.2vw, 0.98rem);
+  font-size: clamp(1.2rem, 0.909rem + 0.388vw, 1.2rem);
   line-height: 1.85;
   color: var(--muted);
 }
@@ -239,7 +239,7 @@ section[id] {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid currentColor;
   color: var(--forest);
-  font-size: 0.67rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.055em;
   text-decoration: none;
@@ -353,7 +353,7 @@ section[id] {
   gap: 1rem;
   margin-bottom: 1.35rem;
   color: var(--muted);
-  font-size: 0.55rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -375,13 +375,13 @@ section[id] {
 .form-card .form-intro {
   margin: 0 0 0.6rem;
   color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 1rem;
 }
 
 .form-label {
   margin: 0.8rem 0 0.2rem;
   color: var(--forest);
-  font-size: 0.58rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -395,13 +395,13 @@ section[id] {
   border-radius: 0;
   background-color: transparent;
   color: var(--ink);
-  font-size: 0.8rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
 .form-control::placeholder {
   color: #82867d;
-  font-size: 0.78rem;
+  font-size: 1rem;
   opacity: 1;
 }
 
@@ -433,6 +433,7 @@ section[id] {
   margin-top: 0.18rem;
   border-radius: 1px;
   border-color: #aeb0a7;
+  margin-top: 0.4rem;
 }
 
 .form-check-input:checked {
@@ -447,7 +448,7 @@ section[id] {
 
 .form-check-label {
   color: var(--muted);
-  font-size: 0.64rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -465,7 +466,7 @@ section[id] {
   display: block;
   margin-top: 0.7rem;
   color: #71766d;
-  font-size: 0.61rem;
+  font-size: 1rem;
   line-height: 1.55;
   text-align: center;
 }
