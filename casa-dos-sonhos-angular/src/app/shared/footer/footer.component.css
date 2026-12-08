@@ -23,7 +23,7 @@
 
 .footer-links a {
   color: var(--muted);
-  font-size: 0.63rem;
+  font-size: 1rem;
   letter-spacing: 0.02em;
   text-decoration: none;
 }
@@ -38,7 +38,7 @@
   align-items: center;
   gap: 0.4rem 1rem;
   color: var(--muted);
-  font-size: 0.6rem;
+  font-size: 1rem;
 }
 
 .footer-top {
@@ -57,21 +57,17 @@
 
 @media (max-width: 767.98px) {
   .footer-row {
-      align-items: flex-start;
-      flex-direction: column;
-  
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .footer-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-  
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 
   .site-footer .brand-name {
-      font-size: 1.2rem;
-  
+    font-size: 1.2rem;
   }
-
 }

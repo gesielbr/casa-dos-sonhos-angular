@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://www.casadossonhos.com.br/sitemap.xml

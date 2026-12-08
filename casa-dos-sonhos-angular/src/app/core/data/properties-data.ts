@@ -53,49 +53,84 @@ export const HERO_SLIDES: HeroSlide[] = [
   { slug: "refugio-da-mata", image: 40808027 },
 ];
 
-function listingJsonLd(p: {
+// ============================================================================
+// [CONTRATO DO IMÓVEL -> PRONTO PARA BANCO DE DADOS]
+// Cada imóvel fornece sua própria `ogImageUrl` (ex.: coluna `og_image_url` no DB).
+// ============================================================================
+interface PropertySeoInput {
   name: string;
   slug: string;
+  city: string;
+  state: string;
+  neighborhood?: string;
+  bedrooms: number;
+  area: number;
+  priceValue: number;
+  headlineText: string;
+  highlights: string[];
+  image: number;
+  imageAlt: string;
+  ogImageUrl: string; // <-- Individual por imóvel (virá do DB para cada registro)
+  ogImageAlt?: string;
+  ogImageType?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  datePosted?: string;
+}
+
+function listingJsonLd(input: {
+  name: string;
+  slug: string;
+  city: string;
+  state: string;
+  neighborhood?: string;
   description: string;
   priceValue: number;
   headlineText: string;
   bedrooms: number;
   area: number;
   image: number;
+  datePosted: string;
 }): unknown {
-  const url = `${SITE}/imoveis/${p.slug}`;
+  const url = `${SITE}/imoveis/${input.slug}`;
+  const address: Record<string, string> = {
+    "@type": "PostalAddress",
+    addressLocality: input.city,
+    addressRegion: input.state,
+    addressCountry: "BR",
+  };
+
+  if (input.neighborhood) {
+    address["addressNeighborhood"] = input.neighborhood;
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "RealEstateListing",
-        name: `${p.name} — Casa dos Sonhos`,
+        name: `Casa de Alto Padrão ${input.name} em ${input.city} (${input.state}) | Casa dos Sonhos`,
         url,
-        description: p.description,
-        datePosted: "2026-01-01",
+        description: input.description,
+        datePosted: input.datePosted,
         offers: {
           "@type": "Offer",
-          price: p.priceValue,
+          price: input.priceValue,
           priceCurrency: "BRL",
           availability: "https://schema.org/InStock",
         },
         itemOffered: {
           "@type": "House",
-          name: p.name,
-          description: p.headlineText,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "São Paulo",
-            addressRegion: "SP",
-            addressCountry: "BR",
-          },
-          numberOfBedrooms: p.bedrooms,
+          name: input.name,
+          description: input.headlineText,
+          address,
+          numberOfBedrooms: input.bedrooms,
           floorSize: {
             "@type": "QuantitativeValue",
-            value: p.area,
+            value: input.area,
             unitCode: "MTK",
           },
-          image: `${SITE}/img/${p.image}/1000x780.jpeg`,
+          image: `${SITE}/img/${input.image}/1000x780.jpeg`,
         },
       },
       {
@@ -110,43 +145,128 @@ function listingJsonLd(p: {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Imóveis",
+            name: `Imóveis em ${input.city}`,
             item: `${SITE}/#selecionados`,
           },
-          { "@type": "ListItem", position: 3, name: p.name, item: url },
+          { "@type": "ListItem", position: 3, name: input.name, item: url },
         ],
       },
     ],
   };
 }
 
+// ============================================================================
+// [BUILDER DE SEO DO IMÓVEL]
+// Aplica o padrão de SEO e usa a `ogImageUrl` específica daquele imóvel.
+// ============================================================================
+function buildPropertySeo(input: PropertySeoInput) {
+  const locationLabel = input.neighborhood
+    ? `${input.neighborhood}, ${input.city} - ${input.state}`
+    : `${input.city} - ${input.state}`;
+
+  const topFeatures = input.highlights.slice(0, 2).join(" e ").toLowerCase();
+  const title = `Casa de Alto Padrão em ${input.city} (${input.state}) - ${input.bedrooms} Suítes | ${input.name}`;
+  const description = `${input.name} à venda em ${locationLabel}: ${input.bedrooms} suítes, ${input.area} m²${topFeatures ? `, ${topFeatures}` : ""}. Fale com nossos corretores e agende sua visita.`;
+  const canonical = `${SITE}/imoveis/${input.slug}`;
+
+  // Cada imóvel traz a sua própria imagem OG (não compartilhada via constante global de imóvel)
+  const ogImage = input.ogImageUrl;
+  const ogImageAlt =
+    input.ogImageAlt ?? "Casa de alto padrão em Garopaba, Santa Catarina";
+  const ogImageType = input.ogImageType ?? "image/jpeg";
+  const ogImageWidth = input.ogImageWidth ?? 1200;
+  const ogImageHeight = input.ogImageHeight ?? 630;
+  const datePosted = input.datePosted ?? "2026-01-15";
+
+  return {
+    title,
+    description,
+    canonical,
+    ogTitle: title,
+    ogDescription: description,
+    ogType: "website" as const,
+    ogUrl: canonical,
+    ogImage,
+    ogImageSecureUrl: ogImage,
+    ogImageType,
+    ogImageWidth,
+    ogImageHeight,
+    ogImageAlt,
+    twitterCard: "summary_large_image" as const,
+    twitterTitle: title,
+    twitterDescription: description,
+    twitterImage: ogImage,
+    twitterImageAlt: ogImageAlt,
+    jsonLd: listingJsonLd({
+      name: input.name,
+      slug: input.slug,
+      city: input.city,
+      state: input.state,
+      neighborhood: input.neighborhood,
+      description,
+      priceValue: input.priceValue,
+      headlineText: input.headlineText,
+      bedrooms: input.bedrooms,
+      area: input.area,
+      image: input.image,
+      datePosted,
+    }),
+  };
+}
+
+// ============================================================================
+// [HOME] SEO independente da página inicial (/)
+// ============================================================================
+const HOME_OG_IMAGE = `${SITE}/img/og-capa-garopaba.jpg`;
+const HOME_OG_ALT = "Casa de alto padrão e luxo no Brasil | Casa dos Sonhos";
+
 export const HOME_SEO = {
-  title: "Casa dos Sonhos | Imóveis com história",
+  title: "Casas de Alto Padrão e Luxo à Venda no Brasil | Casa dos Sonhos",
   description:
-    "Casa dos Sonhos: uma curadoria de imóveis extraordinários em São Paulo. Casas exclusivas, atendimento pessoal e histórias para morar.",
+    "Plataforma de casas de alto padrão e imóveis de luxo no Brasil. Conectamos você a corretores especialistas para agendar visitas e negociar com segurança.",
   canonical: `${SITE}/`,
-  ogTitle: "Casa dos Sonhos | Imóveis com história",
+  ogTitle: "Casas de Alto Padrão e Luxo à Venda no Brasil | Casa dos Sonhos",
   ogDescription:
-    "Uma curadoria de casas singulares para quem sabe que luxo é encontrar o seu lugar no mundo.",
+    "Casas de alto padrão e luxo no Brasil e atendimento direto com corretores especialistas em imóveis de luxo.",
   ogType: "website" as const,
   ogUrl: `${SITE}/`,
+  ogImage: HOME_OG_IMAGE,
+  ogImageSecureUrl: HOME_OG_IMAGE,
+  ogImageType: "image/jpeg",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: HOME_OG_ALT,
+  twitterCard: "summary_large_image" as const,
+  twitterTitle:
+    "Casas de Alto Padrão e Luxo à Venda no Brasil | Casa dos Sonhos",
+  twitterDescription:
+    "Casas de alto padrão e luxo no Brasil e atendimento direto com corretores especialistas em imóveis de luxo.",
+  twitterImage: HOME_OG_IMAGE,
+  twitterImageAlt: HOME_OG_ALT,
   jsonLd: {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: "Casa dos Sonhos",
     url: `${SITE}/`,
-    telephone: "+55-11-4002-8922",
-    email: "ola@casadossonhos.com.br",
+    telephone: "+55-51-99703-2022",
+    email: "contato@casadossonhos.com.br",
+    areaServed: {
+      "@type": "Country",
+      name: "Brasil",
+    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Rua Haddock Lobo, 1480 · Jardins",
-      addressLocality: "São Paulo",
-      addressRegion: "SP",
+      streetAddress: "Ana Marcelina Custódio, 108",
+      addressLocality: "Imbituba",
+      addressRegion: "SC",
       addressCountry: "BR",
     },
   },
 };
 
+// ============================================================================
+// [IMÓVEIS] Cada registro define sua própria `ogImageUrl` (ex.: do banco)
+// ============================================================================
 export const PROPERTIES: Property[] = [
   {
     slug: "casa-horizonte",
@@ -163,12 +283,14 @@ export const PROPERTIES: Property[] = [
     cardSuites: "4 suítes",
     cardArea: "620 m²",
     cardImage: 8134748,
-    cardAlt: "Casa contemporânea com piscina e jardim da Casa Horizonte",
-    selecionadosAriaLabel: "Conhecer a Casa Horizonte, no Jardim Europa",
+    cardAlt:
+      "Casa contemporânea de alto padrão com piscina e jardim em Garopaba, SC",
+    selecionadosAriaLabel:
+      "Conhecer a Casa Horizonte, em Garopaba, Santa Catarina",
     headline: "Uma casa feita para <em>viver por inteiro.</em>",
     paragraphs: [
-      "Entre a arquitetura contemporânea e a tranquilidade de um jardim generoso, a Casa Horizonte oferece uma experiência rara no coração de São Paulo. Ambientes amplos, luz natural em todos os espaços e uma integração que convida a viver cada momento com calma.",
-      "O projeto combina materiais naturais, linhas atemporais e privacidade absoluta — uma casa que impressiona sem precisar dizer uma palavra.",
+      "Entre a arquitetura contemporânea e a tranquilidade de um jardim generoso, a Casa Horizonte oferece uma experiência rara em Garopaba, Santa Catarina. Ambientes amplos, luz natural em todos os espaços e uma integração que convida a viver cada momento com calma.",
+      "O projeto combina materiais naturais, linhas atemporais e privacidade absoluta — uma casa de alto padrão que impressiona sem precisar dizer uma palavra.",
     ],
     features: [
       "Piscina com borda infinita",
@@ -184,14 +306,14 @@ export const PROPERTIES: Property[] = [
       role: "Consultora imobiliária",
     },
     leadCopy:
-      "Agende uma visita ou fale diretamente com nossa especialista sobre a Casa Horizonte.",
+      "Agende uma visita ou fale diretamente com nossa especialista sobre a Casa Horizonte em Garopaba.",
     formIntro:
-      "Fale sobre a Casa Horizonte e escolha o melhor horário para sua visita.",
+      "Fale com o corretor sobre a Casa Horizonte e escolha o melhor horário para sua visita.",
     photos: [
       {
         image: 8134748,
         label: "Fachada e jardim",
-        alt: "Fachada contemporânea da Casa Horizonte com piscina e jardim",
+        alt: "Fachada contemporânea da Casa Horizonte com piscina e jardim em Garopaba",
       },
       {
         image: 12441654,
@@ -209,36 +331,25 @@ export const PROPERTIES: Property[] = [
         alt: "Área externa da Casa Horizonte com piscina e deck",
       },
     ],
-    seo: {
-      title: "Casa Horizonte | Casa dos Sonhos",
-      description:
-        "Casa Horizonte no Jardim Europa, São Paulo: 4 suítes, 620 m², piscina com borda infinita e jardim paisagístico. Agende uma visita com a Casa dos Sonhos.",
-      canonical: `${SITE}/imoveis/casa-horizonte`,
-      ogTitle: "Casa Horizonte | Casa dos Sonhos",
-      ogDescription:
-        "Casa Horizonte no Jardim Europa, São Paulo: 4 suítes, 620 m², piscina com borda infinita e jardim paisagístico. Agende uma visita com a Casa dos Sonhos.",
-      ogType: "article",
-      ogUrl: `${SITE}/imoveis/casa-horizonte`,
-      ogImage: `${SITE}/img/8134748/1000x780.jpeg`,
-      ogImageAlt: "Casa contemporânea com piscina e jardim da Casa Horizonte",
-      twitterCard: "summary_large_image",
-      twitterTitle: "Casa Horizonte | Casa dos Sonhos",
-      twitterDescription:
-        "Casa Horizonte no Jardim Europa, São Paulo: 4 suítes, 620 m², piscina com borda infinita e jardim paisagístico. Agende uma visita com a Casa dos Sonhos.",
-      twitterImage: `${SITE}/img/8134748/1000x780.jpeg`,
-      jsonLd: listingJsonLd({
-        name: "Casa Horizonte",
-        slug: "casa-horizonte",
-        description:
-          "Casa Horizonte no Jardim Europa, São Paulo: 4 suítes, 620 m², piscina com borda infinita e jardim paisagístico. Agende uma visita com a Casa dos Sonhos.",
-        priceValue: 12800000,
-        headlineText:
-          "Entre a arquitetura contemporânea e a tranquilidade de um jardim generoso, a Casa Horizonte oferece uma experiência rara no coração de São Paulo. Ambientes amplos, luz natural em todos os espaços e uma integração que convida a viver cada momento com calma.",
-        bedrooms: 4,
-        area: 620,
-        image: 8134748,
-      }),
-    },
+    seo: buildPropertySeo({
+      name: "Casa Horizonte",
+      slug: "casa-horizonte",
+      city: "Garopaba",
+      state: "SC",
+      bedrooms: 4,
+      area: 620,
+      priceValue: 12800000,
+      headlineText:
+        "Entre a arquitetura contemporânea e a tranquilidade de um jardim generoso, a Casa Horizonte oferece uma experiência rara em Garopaba, Santa Catarina. Ambientes amplos, luz natural em todos os espaços e uma integração que convida a viver cada momento com calma.",
+      highlights: ["Piscina com borda infinita", "Jardim paisagístico"],
+      image: 8134748,
+      imageAlt:
+        "Casa contemporânea de alto padrão com piscina e jardim em Garopaba, SC",
+      // OG individual da Casa Horizonte (no futuro: propertyFromDb.ogImageUrl)
+      ogImageUrl: `${SITE}/img/og-capa-garopaba.jpg`,
+      ogImageAlt: "Casa de alto padrão em Garopaba, Santa Catarina",
+      datePosted: "2026-01-15",
+    }),
   },
   {
     slug: "villa-serena",
@@ -255,12 +366,14 @@ export const PROPERTIES: Property[] = [
     cardSuites: "4 suítes",
     cardArea: "540 m²",
     cardImage: 17947890,
-    cardAlt: "Living elegante com mármore e escada da Villa Serena",
-    selecionadosAriaLabel: "Conhecer a Villa Serena, no Jardim Paulistano",
-    headline: "Um refúgio urbano com <em>alma clássica.</em>",
+    cardAlt:
+      "Living elegante com mármore e escada da Villa Serena em Garopaba, SC",
+    selecionadosAriaLabel:
+      "Conhecer a Villa Serena, em Garopaba, Santa Catarina",
+    headline: "Um refúgio com <em>alma clássica.</em>",
     paragraphs: [
-      "Villa Serena traduz a elegância clássica em uma linguagem contemporânea. Ambientes generosos se conectam por uma circulação fluida, com acabamentos nobres e luz natural em todos os períodos do dia.",
-      "O jardim privativo e a casa de hóspedes completam um endereço pensado para receber — e para ficar.",
+      "Villa Serena traduz a elegância clássica em uma linguagem contemporânea em Garopaba, Santa Catarina. Ambientes generosos se conectam por uma circulação fluida, com acabamentos nobres e luz natural em todos os períodos do dia.",
+      "O jardim privativo e a casa de hóspedes completam uma residência de alto padrão pensada para receber — e para ficar.",
     ],
     features: [
       "Salão com pé-direito alto",
@@ -272,9 +385,9 @@ export const PROPERTIES: Property[] = [
     ],
     agent: { initials: "RA", name: "Rafael Almeida", role: "Consultor sênior" },
     leadCopy:
-      "Agende uma visita ou fale diretamente com nosso consultor sobre a Villa Serena.",
+      "Agende uma visita ou fale diretamente com nosso consultor sobre a Villa Serena em Garopaba.",
     formIntro:
-      "Fale sobre a Villa Serena e escolha o melhor horário para sua visita.",
+      "Fale com o corretor sobre a Villa Serena e escolha o melhor horário para sua visita.",
     photos: [
       {
         image: 17947890,
@@ -297,36 +410,28 @@ export const PROPERTIES: Property[] = [
         alt: "Jardim e piscina da Villa Serena com arquitetura contemporânea",
       },
     ],
-    seo: {
-      title: "Villa Serena | Casa dos Sonhos",
-      description:
-        "Villa Serena no Jardim Paulistano, São Paulo: 4 suítes, 540 m², salão com pé-direito alto e casa de hóspedes. Agende uma visita com a Casa dos Sonhos.",
-      canonical: `${SITE}/imoveis/villa-serena`,
-      ogTitle: "Villa Serena | Casa dos Sonhos",
-      ogDescription:
-        "Villa Serena no Jardim Paulistano, São Paulo: 4 suítes, 540 m², salão com pé-direito alto e casa de hóspedes. Agende uma visita com a Casa dos Sonhos.",
-      ogType: "article",
-      ogUrl: `${SITE}/imoveis/villa-serena`,
-      ogImage: `${SITE}/img/17947890/1000x780.jpeg`,
-      ogImageAlt: "Living elegante com mármore e escada da Villa Serena",
-      twitterCard: "summary_large_image",
-      twitterTitle: "Villa Serena | Casa dos Sonhos",
-      twitterDescription:
-        "Villa Serena no Jardim Paulistano, São Paulo: 4 suítes, 540 m², salão com pé-direito alto e casa de hóspedes. Agende uma visita com a Casa dos Sonhos.",
-      twitterImage: `${SITE}/img/17947890/1000x780.jpeg`,
-      jsonLd: listingJsonLd({
-        name: "Villa Serena",
-        slug: "villa-serena",
-        description:
-          "Villa Serena no Jardim Paulistano, São Paulo: 4 suítes, 540 m², salão com pé-direito alto e casa de hóspedes. Agende uma visita com a Casa dos Sonhos.",
-        priceValue: 18500000,
-        headlineText:
-          "Villa Serena traduz a elegância clássica em uma linguagem contemporânea. Ambientes generosos se conectam por uma circulação fluida, com acabamentos nobres e luz natural em todos os períodos do dia.",
-        bedrooms: 4,
-        area: 540,
-        image: 17947890,
-      }),
-    },
+    seo: buildPropertySeo({
+      name: "Villa Serena",
+      slug: "villa-serena",
+      city: "Garopaba",
+      state: "SC",
+      bedrooms: 4,
+      area: 540,
+      priceValue: 18500000,
+      headlineText:
+        "Villa Serena traduz a elegância clássica em uma linguagem contemporânea em Garopaba, Santa Catarina. Ambientes generosos se conectam por uma circulação fluida, com acabamentos nobres e luz natural em todos os períodos do dia.",
+      highlights: [
+        "Salão com pé-direito alto",
+        "Casa de hóspedes independente",
+      ],
+      image: 17947890,
+      imageAlt:
+        "Living elegante com mármore e escada da Villa Serena em Garopaba, SC",
+      // OG individual da Villa Serena (no futuro: propertyFromDb.ogImageUrl)
+      ogImageUrl: `${SITE}/img/og-capa-garopaba.jpg`,
+      ogImageAlt: "Casa de alto padrão em Garopaba, Santa Catarina",
+      datePosted: "2026-02-10",
+    }),
   },
   {
     slug: "refugio-da-mata",
@@ -343,12 +448,14 @@ export const PROPERTIES: Property[] = [
     cardSuites: "5 suítes",
     cardArea: "710 m²",
     cardImage: 34569487,
-    cardAlt: "Villa tropical cercada por vegetação e piscina ao pôr do sol",
-    selecionadosAriaLabel: "Conhecer o Refúgio da Mata, no Alto de Pinheiros",
-    headline: "Onde a cidade encontra <em>a natureza.</em>",
+    cardAlt:
+      "Casa de alto padrão cercada por vegetação e piscina ao pôr do sol em Garopaba, SC",
+    selecionadosAriaLabel:
+      "Conhecer o Refúgio da Mata, em Garopaba, Santa Catarina",
+    headline: "Onde a arquitetura encontra <em>a natureza.</em>",
     paragraphs: [
-      "O Refúgio da Mata nasceu da vontade de trazer a natureza para dentro de casa. Grandes planos de vidro, madeira e concreto se abrem para uma vegetação madura que garante privacidade em todos os ambientes.",
-      "Um endereço para desacelerar sem sair de São Paulo, com áreas de lazer integradas e uma atmosfera de casa de campo dentro do bairro.",
+      "O Refúgio da Mata nasceu da vontade de trazer a natureza para dentro de casa em Garopaba, Santa Catarina. Grandes planos de vidro, madeira e concreto se abrem para uma vegetação madura que garante privacidade em todos os ambientes.",
+      "Uma casa de alto padrão para desacelerar com tranquilidade, contando com áreas de lazer integradas e privacidade.",
     ],
     features: [
       "Mata nativa preservada",
@@ -364,14 +471,14 @@ export const PROPERTIES: Property[] = [
       role: "Especialista em casas",
     },
     leadCopy:
-      "Agende uma visita ou fale diretamente com nossa especialista sobre o Refúgio da Mata.",
+      "Agende uma visita ou fale diretamente com nossa especialista sobre o Refúgio da Mata em Garopaba.",
     formIntro:
-      "Fale sobre o Refúgio da Mata e escolha o melhor horário para sua visita.",
+      "Fale com o corretor sobre o Refúgio da Mata e escolha o melhor horário para sua visita.",
     photos: [
       {
         image: 34569487,
         label: "Terraço e piscina",
-        alt: "Terraço do Refúgio da Mata com piscina e palmeiras ao pôr do sol",
+        alt: "Terraço do Refúgio da Mata com piscina e vegetação ao pôr do sol",
       },
       {
         image: 28586197,
@@ -389,37 +496,25 @@ export const PROPERTIES: Property[] = [
         alt: "Área de lazer externa do Refúgio da Mata com piscina e espreguiçadeiras",
       },
     ],
-    seo: {
-      title: "Refúgio da Mata | Casa dos Sonhos",
-      description:
-        "Refúgio da Mata no Alto de Pinheiros, São Paulo: 5 suítes, 710 m², mata nativa preservada, spa e piscina aquecida. Agende uma visita com a Casa dos Sonhos.",
-      canonical: `${SITE}/imoveis/refugio-da-mata`,
-      ogTitle: "Refúgio da Mata | Casa dos Sonhos",
-      ogDescription:
-        "Refúgio da Mata no Alto de Pinheiros, São Paulo: 5 suítes, 710 m², mata nativa preservada, spa e piscina aquecida. Agende uma visita com a Casa dos Sonhos.",
-      ogType: "article",
-      ogUrl: `${SITE}/imoveis/refugio-da-mata`,
-      ogImage: `${SITE}/img/34569487/1000x780.jpeg`,
-      ogImageAlt:
-        "Villa tropical cercada por vegetação e piscina ao pôr do sol",
-      twitterCard: "summary_large_image",
-      twitterTitle: "Refúgio da Mata | Casa dos Sonhos",
-      twitterDescription:
-        "Refúgio da Mata no Alto de Pinheiros, São Paulo: 5 suítes, 710 m², mata nativa preservada, spa e piscina aquecida. Agende uma visita com a Casa dos Sonhos.",
-      twitterImage: `${SITE}/img/34569487/1000x780.jpeg`,
-      jsonLd: listingJsonLd({
-        name: "Refúgio da Mata",
-        slug: "refugio-da-mata",
-        description:
-          "Refúgio da Mata no Alto de Pinheiros, São Paulo: 5 suítes, 710 m², mata nativa preservada, spa e piscina aquecida. Agende uma visita com a Casa dos Sonhos.",
-        priceValue: 9400000,
-        headlineText:
-          "O Refúgio da Mata nasceu da vontade de trazer a natureza para dentro de casa. Grandes planos de vidro, madeira e concreto se abrem para uma vegetação madura que garante privacidade em todos os ambientes.",
-        bedrooms: 5,
-        area: 710,
-        image: 34569487,
-      }),
-    },
+    seo: buildPropertySeo({
+      name: "Refúgio da Mata",
+      slug: "refugio-da-mata",
+      city: "Garopaba",
+      state: "SC",
+      bedrooms: 5,
+      area: 710,
+      priceValue: 9400000,
+      headlineText:
+        "O Refúgio da Mata nasceu da vontade de trazer a natureza para dentro de casa em Garopaba, Santa Catarina. Grandes planos de vidro, madeira e concreto se abrem para uma vegetação madura que garante privacidade em todos os ambientes.",
+      highlights: ["Mata nativa preservada", "Spa e sauna"],
+      image: 34569487,
+      imageAlt:
+        "Casa de alto padrão cercada por vegetação e piscina ao pôr do sol em Garopaba, SC",
+      // OG individual do Refúgio da Mata (no futuro: propertyFromDb.ogImageUrl)
+      ogImageUrl: `${SITE}/img/og-capa-garopaba.jpg`,
+      ogImageAlt: "Casa de alto padrão em Garopaba, Santa Catarina",
+      datePosted: "2026-03-05",
+    }),
   },
 ];
 
